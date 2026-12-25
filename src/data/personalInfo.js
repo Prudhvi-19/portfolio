@@ -1,11 +1,10 @@
 export const personalInfo = {
   name: 'Prudhvi Sairam Chundru',
-  title: 'Senior Applications Developer',
+  title: 'Software Engineer',
   email: 'chundru.prudhvisairam@gmail.com',
   phone: '(513) 557-8499',
-  linkedin: 'prudhvisairam19',
-  linkedinUrl: 'https://linkedin.com/in/prudhvisairam19',
-  github: 'Prudhvi-19',
+  linkedinUrl: 'https://www.linkedin.com/in/prudhvisairam19/',
   githubUrl: 'https://github.com/Prudhvi-19',
-  resumeFile: '/portfolio/files/Prudhvi_Sairam_Chundru_Resume.pdf',
+  resumeFile:
+    process.env.PUBLIC_URL + '/files/Prudhvi_Sairam_Chundru_Resume.pdf',
 };

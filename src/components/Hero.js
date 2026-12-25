@@ -5,36 +5,35 @@ import Knot from './Knot';
 export function Socials() {
   return (
     <div className="social">
-      <a href={me.githubUrl} aria-label="GitHub">
+      <a href={me.githubUrl} aria-label="GitHub" title="GitHub">
         <Github />
       </a>
-      <a href={me.linkedinUrl} aria-label="LinkedIn">
+      <a href={me.linkedinUrl} aria-label="LinkedIn" title="LinkedIn">
         <Linkedin />
       </a>
-      <a href={'mailto:' + me.email} aria-label="Email">
+      <a href={'mailto:' + me.email} aria-label="Email" title={me.email}>
         <Mail />
       </a>
     </div>
   );
 }
+
 export default function Hero() {
   return (
     <section id="home">
       <div className="intro">
-        <div className="label">Software Engineer</div>
+        <div className="label">{me.title} · Bay Area</div>
         <h1>
-          Prudhvi Sairam
-          <br />
+          Prudhvi Sairam <br />
           Chundru<span>.</span>
         </h1>
         <p>
-          I build payment systems and machine learning tools. At{' '}
-          <strong>Oracle</strong>, I spent over three years building software
-          for supplier payments.
+          At <strong>Oracle</strong>, I build AI agents that investigate payment
+          failures and tools that help engineers verify what those agents did.
         </p>
         <div className="actions">
-          <a href="#projects" className="pill primary">
-            View projects <ArrowDown size={18} />
+          <a href="#experience" className="pill primary">
+            Explore my work <ArrowDown size={18} aria-hidden="true" />
           </a>
           <Socials />
         </div>

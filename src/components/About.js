@@ -5,40 +5,45 @@ import { awardsData } from '../data/awards';
 export default function About() {
   return (
     <section id="about" className="split">
-      <h2>
-        About me<span>.</span>
-      </h2>
       <div>
+        <h2>
+          About me<span>.</span>
+        </h2>
         <p>
-          At Oracle, I spent over three years working on the software behind
-          supplier payments. My projects at Purdue Fort Wayne took me from
-          classroom attendance tools to natural language processing.
+          I started out building payment systems in Hyderabad. After my master’s
+          at Purdue Fort Wayne, I rejoined Oracle in the Bay Area to work on
+          financial software and AI applications.
         </p>
-        <h3 id="education">Education</h3>
-        {educationData.map((e) => (
-          <div className="entry" key={e.institution}>
-            <strong>{e.institution}</strong>
-            <br />
-            {e.degree}
-            <br />
-            <small>{e.period}</small>
+        <p>
+          I’m currently studying model serving. I’m interested in what happens
+          to latency and memory use when more people send requests at the same
+          time.
+        </p>
+      </div>
+      <div className="background">
+        <h3 id="skills">Skills</h3>
+        {skillsData.map((group) => (
+          <div className="entry" key={group.name}>
+            <strong>{group.name}</strong>
+            <div>{group.skills.join(' · ')}</div>
           </div>
         ))}
-        <h3 id="skills">Skills</h3>
-        {skillsData.map((s) => (
-          <div key={s.name} className="entry">
-            <strong>{s.name}</strong>
-            <br />
-            {s.skills.join(' · ')}
+        <h3 id="education">Education</h3>
+        {educationData.map((school) => (
+          <div className="entry" key={school.institution}>
+            <strong>{school.institution}</strong>
+            <div>
+              {school.degree} · {school.year}
+            </div>
           </div>
         ))}
         <h3>Recognition</h3>
-        {awardsData.map((a) => (
-          <div key={a.title} className="entry">
-            <strong>{a.title}</strong>
-            <br />
-            {a.issuer} · {a.year}
-            <p>{a.description}</p>
+        {awardsData.map((award) => (
+          <div className="entry" key={award.title}>
+            <strong>{award.title}</strong>
+            <div>
+              {award.issuer} · {award.year}
+            </div>
           </div>
         ))}
       </div>

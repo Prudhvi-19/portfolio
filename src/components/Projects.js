@@ -1,15 +1,12 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
-import { projectsData } from '../data/projects';
+import { projectsData, otherProjects } from '../data/projects';
 import { personalInfo } from '../data/personalInfo';
+import Evaluation from './Evaluation';
 
-function Artwork({ index }) {
+function Artwork({ id }) {
   return (
-    <svg
-      className={'cover art' + index}
-      viewBox="0 0 360 192"
-      aria-hidden="true"
-    >
-      {index === 0 &&
+    <svg className={'cover ' + id} viewBox="0 0 360 192" aria-hidden="true">
+      {id === 'nlp' &&
         Array.from({ length: 54 }, (_, i) => (
           <path
             key={i}
@@ -19,49 +16,43 @@ function Artwork({ index }) {
             d={`M-5 ${85 + i * 1.7} C86 ${170 - i * 4} 90 ${-130 + i * 6} 190 ${77 + i * 1.65} S300 ${200 - i * 4} 370 ${30 + i * 1.85}`}
           />
         ))}
-      {index === 1 &&
-        [44, 22, 0].map((n) => (
+      {id === 'serving' &&
+        [48, 24, 0].map((n) => (
           <g
             key={n}
-            transform={`translate(180 ${76 + n}) scale(1 .56) rotate(45)`}
+            transform={`translate(180 ${70 + n}) scale(1 .53) rotate(45)`}
+            stroke="currentColor"
+            strokeWidth="1.6"
           >
             <rect
-              x="-84"
-              y="-84"
-              width="168"
-              height="168"
-              rx="14"
-              fill={n ? '#84dec9' : '#eefff9'}
-              stroke="currentColor"
-              strokeWidth="2"
+              x="-86"
+              y="-86"
+              width="172"
+              height="172"
+              rx="13"
+              fill={n ? '#9de6cf' : '#eafff6'}
             />
+            {Array.from({ length: 15 }, (_, i) => (
+              <path
+                key={i}
+                d={`M-80 ${i * 10 - 70}h160 M${i * 10 - 70} -80v160`}
+                opacity=".45"
+              />
+            ))}
             {!n &&
-              Array.from({ length: 289 }, (_, i) => {
-                const x = i % 17,
-                  y = Math.floor(i / 17);
-                const ring = Math.min(
-                  ...[
-                    [2, 2],
-                    [14, 2],
-                    [2, 14],
-                  ].map(([a, b]) => Math.max(Math.abs(x - a), Math.abs(y - b))),
-                );
-                return (
-                  (ring <= 3 ? ring === 2 || !ring : Math.sin(i * i) > 0) && (
-                    <rect
-                      key={i}
-                      x={8 * x - 68}
-                      y={8 * y - 68}
-                      width="8.3"
-                      height="8.3"
-                      fill="currentColor"
-                    />
-                  )
-                );
-              })}
+              Array.from({ length: 14 }, (_, i) => (
+                <circle
+                  key={i}
+                  cx="0"
+                  cy="0"
+                  r={i * 4 + 4}
+                  fill="none"
+                  strokeWidth="2"
+                />
+              ))}
           </g>
         ))}
-      {index === 2 &&
+      {id === 'vision' &&
         Array.from({ length: 34 }, (_, i) => (
           <ellipse
             key={i}
@@ -69,7 +60,7 @@ function Artwork({ index }) {
             cy="96"
             rx="105"
             ry="44"
-            transform={`rotate(${i * 5.3} 180 96) scale(1)`}
+            transform={`rotate(${i * 5.3} 180 96)`}
             fill="none"
             stroke="currentColor"
             strokeWidth="1.3"
@@ -87,37 +78,58 @@ export default function Projects() {
           Selected projects<span>.</span>
         </h2>
         <a className="link" href={personalInfo.githubUrl + '?tab=repositories'}>
-          All repositories <ArrowUpRight size={17} />
+          All repositories <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </div>
       <div className="cards">
-        {projectsData.map((p, i) => (
-          <article key={p.title}>
-            <Artwork index={i} />
-            <h3>{p.title}</h3>
-            <p>{p.summary}</p>
+        {projectsData.map((project) => (
+          <article key={project.id} id={project.id}>
+            <Artwork id={project.id} />
+            <h3>{project.title}</h3>
+            <p>{project.summary}</p>
             <div className="tags">
-              {p.technologies.map((t) => (
+              {project.technologies.map((t) => (
                 <span key={t}>{t}</span>
+              ))}
+            </div>
+            <div className="sources">
+              {project.links.map(({ label, url }) => (
+                <a
+                  className="link"
+                  href={url}
+                  key={url}
+                  aria-label={label + ' for ' + project.title}
+                >
+                  {label} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
               ))}
             </div>
             <details>
               <summary>
-                Project details <Plus size={18} />
+                {project.disclosure} <Plus size={18} aria-hidden="true" />
               </summary>
-              <ul>
-                {p.description.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-              {p.link && (
-                <a className="link" href={p.link}>
-                  {i === 0 ? 'Try the demo' : 'View source'}{' '}
-                  <ArrowUpRight size={16} />
-                </a>
-              )}
+              <p>{project.details}</p>
+              {project.note && <p>{project.note}</p>}
+              {project.id === 'nlp' && <Evaluation />}
             </details>
           </article>
+        ))}
+      </div>
+      <div className="other-projects">
+        <h3>More projects</h3>
+        {otherProjects.map(({ title, description, link }) => (
+          <details key={title}>
+            <summary>
+              {title}
+              <Plus size={18} aria-hidden="true" />
+            </summary>
+            <p>{description}</p>
+            {link && (
+              <a href={link} className="link">
+                View on GitHub <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+          </details>
         ))}
       </div>
     </section>

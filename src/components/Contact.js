@@ -1,6 +1,8 @@
 import { Socials } from './Hero';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { personalInfo } from '../data/personalInfo';
+
+const endpoint = 'https://formspree.io/f/xeoalejv';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -26,10 +28,11 @@ const Contact = () => {
     setSubmitStatus(null);
 
     try {
-      const response = await fetch('https://formspree.io/f/xeoalejv', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify(formData),
       });
@@ -45,8 +48,7 @@ const Contact = () => {
       } else {
         setSubmitStatus('error');
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -62,18 +64,19 @@ const Contact = () => {
         <p>
           <a href={'mailto:' + personalInfo.email}>{personalInfo.email}</a>
           <br />
-          <a href={'tel:' + personalInfo.phone.replace(/[^0-9]/g, '')}>
+          <a href={'tel:+1' + personalInfo.phone.replace(/[^0-9]/g, '')}>
             {personalInfo.phone}
           </a>
         </p>
         <Socials />
       </div>
-      <form onSubmit={handleSubmit}>
+      <form action={endpoint} method="post" onSubmit={handleSubmit}>
         <label>
           Name
           <input
             name="name"
             autoComplete="name"
+            disabled={isSubmitting}
             required
             onChange={handleChange}
             value={formData.name}
@@ -85,6 +88,7 @@ const Contact = () => {
             name="email"
             autoComplete="email"
             type="email"
+            disabled={isSubmitting}
             required
             onChange={handleChange}
             value={formData.email}
@@ -95,6 +99,7 @@ const Contact = () => {
           <textarea
             rows="4"
             name="message"
+            disabled={isSubmitting}
             required
             onChange={handleChange}
             value={formData.message}
